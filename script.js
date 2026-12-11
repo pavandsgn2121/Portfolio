@@ -335,11 +335,11 @@ const initPortfolio = () => {
     });
   }
 
-  // About page: Resume preview modal
+  // About page: Resume PDF preview modal
   const resumeModal = document.getElementById("resumeModal");
   const openResumeBtn = document.getElementById("openResumeBtn");
   const closeResumeModal = document.getElementById("closeResumeModal");
-  const printResumeBtn = document.getElementById("printResumeBtn");
+  const resumePdfFrame = document.getElementById("resumePdfFrame");
 
   if (resumeModal && openResumeBtn) {
     const closeResume = () => {
@@ -348,6 +348,9 @@ const initPortfolio = () => {
     };
 
     openResumeBtn.addEventListener("click", () => {
+      if (resumePdfFrame && !resumePdfFrame.getAttribute("src") && resumePdfFrame.dataset.src) {
+        resumePdfFrame.src = resumePdfFrame.dataset.src;
+      }
       resumeModal.hidden = false;
       document.body.style.overflow = "hidden";
     });
@@ -367,12 +370,6 @@ const initPortfolio = () => {
         closeResume();
       }
     });
-
-    if (printResumeBtn) {
-      printResumeBtn.addEventListener("click", () => {
-        window.print();
-      });
-    }
   }
 
   // Case study page: Final UI Lightbox gallery

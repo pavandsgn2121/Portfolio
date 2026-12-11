@@ -1613,36 +1613,62 @@ main {
 
 /* Resume Modal */
 .modal-dialog-wide {
-  max-width: 560px;
+  max-width: 920px;
 }
 
-.resume-preview-body {
+.modal-dialog-pdf {
+  height: min(90vh, 880px);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  padding: 28px 32px 24px;
+  gap: 16px;
 }
 
-.resume-block h4 {
-  margin: 0 0 8px;
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 400;
-  color: var(--ink);
-}
-
-.resume-block ul {
-  margin: 0;
-  padding-left: 18px;
+.resume-modal-header {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 13.5px;
-  color: var(--muted);
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-right: 36px;
+  flex-wrap: wrap;
 }
 
-.resume-actions .btn-cta {
+.resume-modal-header .modal-subtitle {
+  margin: 4px 0 0;
+}
+
+.resume-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.resume-actions .btn-cta,
+.resume-action-btn {
+  width: auto;
+  min-width: 128px;
+  height: 40px;
+  margin-top: 0;
+  padding: 0 18px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.resume-pdf-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.resume-pdf-frame {
   width: 100%;
-  margin-top: 8px;
+  height: 100%;
+  border: none;
+  display: block;
 }
 
 @media (max-width: 1180px) {
@@ -1698,6 +1724,29 @@ main {
     grid-template-columns: repeat(auto-fill, 64px);
     justify-content: center;
     gap: 16px;
+  }
+
+  .modal-dialog-pdf {
+    height: min(88vh, 720px);
+    padding: 20px;
+    gap: 12px;
+  }
+
+  .resume-modal-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-right: 28px;
+  }
+
+  .resume-actions {
+    width: 100%;
+  }
+
+  .resume-actions .btn-cta,
+  .resume-action-btn {
+    flex: 1 1 0;
+    min-width: 0;
   }
 }
 

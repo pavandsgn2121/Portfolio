@@ -12,7 +12,7 @@
   />
   <link rel="preload" href="assets/fonts/mobes.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="assets/pavan-portrait.webp" as="image" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <script>
     (function () {
       try {
@@ -629,34 +629,41 @@
 
   <!-- Resume Preview Modal -->
   <div class="modal-backdrop" id="resumeModal" hidden>
-    <div class="modal-dialog modal-dialog-wide" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle">
+    <div class="modal-dialog modal-dialog-wide modal-dialog-pdf" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle">
       <button type="button" class="modal-close" id="closeResumeModal" aria-label="Close resume modal">
         &times;
       </button>
-      <h3 class="modal-title" id="resumeModalTitle">Pavan Kumar — Resume</h3>
-      <p class="modal-subtitle">UI/UX &amp; Product Designer &bull; +91 8919858386 &bull; pavan.dsgn@gmail.com</p>
-      <div class="resume-preview-body">
-        <div class="resume-block">
-          <h4>Experience</h4>
-          <ul>
-            <li><strong>iGLOBUS Corporate Consulting</strong> — UI/UX Designer (Jun 2026 – Oct 2026)</li>
-            <li><strong>Skewb Analytics</strong> — UI/UX Designer (Mar 2026 – May 2026)</li>
-            <li><strong>ENut Technologies Pvt Ltd</strong> — UI/UX Designer (Jun 2025 – Dec 2025)</li>
-          </ul>
-        </div>
-        <div class="resume-block">
-          <h4>Education</h4>
-          <ul>
-            <li><strong>VLITS</strong> — B.Tech (2021 – 2025)</li>
-            <li><strong>SSS Junior College</strong> — Intermediate (2021)</li>
-            <li><strong>Vignan Durga High School</strong> — SSC (2019)</li>
-          </ul>
+      <div class="resume-modal-header">
+        <div>
+          <h3 class="modal-title" id="resumeModalTitle">Kona Pavan Kumar — Resume</h3>
+          <p class="modal-subtitle">UI/UX Designer &bull; +91 89198 58386 &bull; pavan.dsgn@gmail.com</p>
         </div>
         <div class="resume-actions">
-          <button type="button" class="btn-cta btn-olive" id="printResumeBtn">
-            <span>Print / Save as PDF</span>
-          </button>
+          <a
+            href="assets/Kona-Pavan-Kumar-Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-cta btn-black resume-action-btn"
+          >
+            <span>Open PDF</span>
+          </a>
+          <a
+            href="assets/Kona-Pavan-Kumar-Resume.pdf"
+            download="Kona-Pavan-Kumar-Resume.pdf"
+            class="btn-cta btn-olive resume-action-btn"
+          >
+            <span>Download PDF</span>
+          </a>
         </div>
+      </div>
+      <div class="resume-pdf-stage">
+        <iframe
+          id="resumePdfFrame"
+          class="resume-pdf-frame"
+          title="Kona Pavan Kumar Resume PDF"
+          data-src="assets/Kona-Pavan-Kumar-Resume.pdf#view=FitH"
+          loading="lazy"
+        ></iframe>
       </div>
     </div>
   </div>
@@ -698,6 +705,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=3" defer></script>
+  <script src="script.js?v=4" defer></script>
 </body>
 </html>
