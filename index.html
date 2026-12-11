@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pavan — Designing clear, scalable interfaces for complex products.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Red+Rose:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("portfolio-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="page-foreground" id="pageForeground">
+  <!-- Top Floating Navigation Pill -->
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <button
+        class="nav-pill-btn"
+        type="button"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="navMenuPanel"
+      >
+        <span class="nav-label">Home</span>
+        <span class="nav-hamburger" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <div
+        class="nav-menu-panel"
+        id="navMenuPanel"
+        role="dialog"
+        aria-label="Site navigation menu"
+        hidden
+      >
+        <div class="nav-menu-header">
+          <span class="nav-menu-eyebrow">Menu</span>
+          <button type="button" class="nav-menu-close" id="navMenuClose" aria-label="Close menu">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="nav-menu-links" aria-label="Expanded navigation">
+          <a href="about.html">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#process">Approach</a>
+          <button type="button" class="nav-menu-link-btn" data-open-quote>Get in touch</button>
+        </nav>
+
+        <div class="nav-menu-contact">
+          <a href="tel:+918919858386">+91 - 8919858386</a>
+          <a href="mailto:pavan.dsgn@gmail.com">pavan.dsgn@gmail.com</a>
+        </div>
+
+        <button type="button" class="nav-menu-cta" data-open-quote>
+          <span>Get a Quote</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10.2" stroke="currentColor" stroke-width="1.35" />
+            <path d="M8.8 15.2L15.2 8.8M15.2 8.8H10.1M15.2 8.8V13.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <button
+      type="button"
+      class="theme-toggle"
+      id="themeToggle"
+      aria-label="Switch to dark theme"
+      aria-pressed="false"
+      title="Toggle light and dark theme"
+    >
+      <svg class="theme-icon theme-icon-moon" width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M30.4 27.2A9.8 9.8 0 0 1 20.8 17.6c0-1.24.23-2.42.66-3.51A10.2 10.2 0 1 0 33.91 26.54c-1.09.43-2.27.66-3.51.66Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <svg class="theme-icon theme-icon-sun" width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="5.4" stroke="currentColor" stroke-width="1.9" />
+        <path d="M24 12.5v3M24 32.5v3M12.5 24h3M32.5 24h3M15.9 15.9l2.1 2.1M30 30l2.1 2.1M32.1 15.9 30 18M18 30l-2.1 2.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container hero-inner">
+        <h1 class="hero-title">
+          Designing clear, scalable<br />
+          interfaces for complex products.
+        </h1>
+        <p class="hero-subtitle">
+          12 months of hands-on experience crafting human-centered SaaS web apps, information architecture, and interactive prototypes.
+        </p>
+        <button type="button" class="btn-cta btn-olive" data-open-quote>
+          <span>Get a Quote</span>
+          <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.25" />
+            <path d="M7.5 12.5L12.5 7.5M12.5 7.5H8.5M12.5 7.5V11.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <div class="hero-mascot-wrap">
+          <img
+            src="assets/hero-mascot.png"
+            alt="Fuzzy white and sage-green 3D mascot character"
+            class="hero-mascot"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Been Working With Section -->
+    <section class="clients" aria-labelledby="clients-heading">
+      <div class="container">
+        <h2 class="section-heading" id="clients-heading">Great Working with</h2>
+        <div class="clients-marquee" aria-label="Client logos">
+          <div class="clients-track">
+            <div class="clients-group" role="list">
+              <div class="client-box client-box-light client-box-tight" role="listitem">
+                <img src="assets/client-axiora.png" alt="Axiora Global" />
+              </div>
+              <div class="client-box client-box-dark" role="listitem">
+                <img src="assets/client-skewb.png" alt="Skewb" />
+              </div>
+              <div class="client-box client-box-light" role="listitem">
+                <img src="assets/client-iglobus.png" alt="iGLOBUS" />
+              </div>
+              <div class="client-box client-box-light" role="listitem">
+                <img src="assets/client-enut.png" alt="ENut Technologies" />
+              </div>
+              <div class="client-box client-box-dark client-box-tight" role="listitem">
+                <img src="assets/client-karnik.png" alt="Karrnik" />
+              </div>
+              <div class="client-box client-box-light client-box-tight" aria-hidden="true">
+                <img src="assets/client-axiora.png" alt="" />
+              </div>
+              <div class="client-box client-box-dark" aria-hidden="true">
+                <img src="assets/client-skewb.png" alt="" />
+              </div>
+              <div class="client-box client-box-light" aria-hidden="true">
+                <img src="assets/client-iglobus.png" alt="" />
+              </div>
+              <div class="client-box client-box-light" aria-hidden="true">
+                <img src="assets/client-enut.png" alt="" />
+              </div>
+              <div class="client-box client-box-dark client-box-tight" aria-hidden="true">
+                <img src="assets/client-karnik.png" alt="" />
+              </div>
+            </div>
+
+            <div class="clients-group" aria-hidden="true">
+              <div class="client-box client-box-light client-box-tight">
+                <img src="assets/client-axiora.png" alt="" />
+              </div>
+              <div class="client-box client-box-dark">
+                <img src="assets/client-skewb.png" alt="" />
+              </div>
+              <div class="client-box client-box-light">
+                <img src="assets/client-iglobus.png" alt="" />
+              </div>
+              <div class="client-box client-box-light">
+                <img src="assets/client-enut.png" alt="" />
+              </div>
+              <div class="client-box client-box-dark client-box-tight">
+                <img src="assets/client-karnik.png" alt="" />
+              </div>
+              <div class="client-box client-box-light client-box-tight">
+                <img src="assets/client-axiora.png" alt="" />
+              </div>
+              <div class="client-box client-box-dark">
+                <img src="assets/client-skewb.png" alt="" />
+              </div>
+              <div class="client-box client-box-light">
+                <img src="assets/client-iglobus.png" alt="" />
+              </div>
+              <div class="client-box client-box-light">
+                <img src="assets/client-enut.png" alt="" />
+              </div>
+              <div class="client-box client-box-dark client-box-tight">
+                <img src="assets/client-karnik.png" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <h2 class="section-heading" id="projects-heading">Projects</h2>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <a href="axiora-pulse.html" class="project-card-link">
+              <div class="project-thumb">
+                <img
+                  src="assets/project-axiora.jpg"
+                  alt="Axiora Pulse desktop dashboard interface on blue studio background"
+                />
+              </div>
+              <h3 class="project-title">Axiora Pulse</h3>
+              <p class="project-desc">
+                Axiora Pulse helps founders quickly turn ideas into reality using AI.
+              </p>
+            </a>
+          </article>
+
+          <article class="project-card">
+            <a href="karnik-app.html" class="project-card-link">
+              <div class="project-thumb">
+                <img
+                  src="assets/project-karnik-app.jpg"
+                  alt="Karnik mobile app interface shown on smartphone in dark studio lighting"
+                />
+              </div>
+              <h3 class="project-title">Karnik - Mobile App</h3>
+              <p class="project-desc">
+                A mobile app built for managing car washing, detailing bookings, and doorstep vehicle care.
+              </p>
+            </a>
+          </article>
+
+          <article class="project-card">
+            <a href="karnik-website.html" class="project-card-link">
+              <div class="project-thumb">
+                <img
+                  src="assets/project-karnik-web.jpg"
+                  alt="Karnik website interface displayed on laptop resting on concrete block"
+                />
+              </div>
+              <h3 class="project-title">Karnik - Website</h3>
+              <p class="project-desc">
+                A sleek digital experience showcasing premium automotive care, transparent pricing, and instant booking.
+              </p>
+            </a>
+          </article>
+        </div>
+
+        <div class="projects-more-wrap">
+          <a href="#projects" class="projects-more-btn">
+            <span>Take a tour for all projects</span>
+            <svg class="chevron-icon" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities Section -->
+    <section class="capabilities" id="capabilities" aria-labelledby="capabilities-heading">
+      <!-- Organic continuous looping ribbon SVG matching the background stroke -->
+      <svg
+        class="capabilities-ribbon"
+        viewBox="80 0 1360 460"
+        fill="none"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          class="capabilities-ribbon-path"
+          d="M 80 410
+             C 165 250, 315 240, 385 330
+             C 435 395, 345 450, 290 400
+             C 235 350, 285 265, 435 280
+             C 625 300, 775 260, 815 150
+             C 845 65, 765 18, 680 35
+             C 590 55, 585 165, 675 215
+             C 785 275, 1085 295, 1210 190
+             C 1300 115, 1295 15, 1235 18
+             C 1175 22, 1175 115, 1255 185
+             C 1325 245, 1390 295, 1455 345"
+          stroke="#dfe4d8"
+          stroke-width="18"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+      <div class="container capabilities-inner">
+        <h2 class="section-heading" id="capabilities-heading">Capabilities</h2>
+
+        <div class="capabilities-grid">
+          <article class="capability-item">
+            <h3 class="capability-title">UI/UX Design</h3>
+            <p class="capability-desc">
+              Crafting clean, intuitive interfaces and seamless user flows that make complex products feel effortless to use.
+            </p>
+            <button type="button" class="capability-link" data-capability="UI/UX Design">
+              <span>View</span>
+              <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </article>
+
+          <article class="capability-item">
+            <h3 class="capability-title">UX Research</h3>
+            <p class="capability-desc">
+              Identifying usability bottlenecks through user interviews, testing, and actionable strategy recommendations.
+            </p>
+            <button type="button" class="capability-link" data-capability="UX Research">
+              <span>View</span>
+              <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </article>
+
+          <article class="capability-item">
+            <h3 class="capability-title">Product Design</h3>
+            <p class="capability-desc">
+              Taking complex ideas from early concepts to launch-ready user flows, visual systems, and scalable design solutions.
+            </p>
+            <button type="button" class="capability-link" data-capability="Product Design">
+              <span>View</span>
+              <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M3 9L9 3M9 3H4.5M9 3V7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process" id="process" aria-labelledby="process-heading">
+      <div class="container">
+        <h2 class="section-heading" id="process-heading">A Process That Truly Collaborative</h2>
+
+        <div class="process-grid">
+          <article class="process-card">
+            <div class="process-card-body">
+              <h3 class="process-title">Discover &amp; Audit</h3>
+              <p class="process-desc">
+                Understand business goals, map user pain points, and audit existing flows to spot friction early.
+              </p>
+            </div>
+            <span class="week-badge">week 1+</span>
+          </article>
+
+          <article class="process-card">
+            <div class="process-card-body">
+              <h3 class="process-title">Structure &amp; Flow</h3>
+              <p class="process-desc">
+                Organize information architecture, user journeys, and low-fidelity wireframes to get the logic right first.
+              </p>
+            </div>
+            <span class="week-badge">week 1+</span>
+          </article>
+
+          <article class="process-card">
+            <div class="process-card-body">
+              <h3 class="process-title">Design &amp; Prototype</h3>
+              <p class="process-desc">
+                Craft high-contrast UI, scalable Figma components, and interactive prototypes to validate the experience.
+              </p>
+            </div>
+            <span class="week-badge">week 2-3+</span>
+          </article>
+
+          <article class="process-card">
+            <div class="process-card-body">
+              <h3 class="process-title">Handoff &amp; Iterate</h3>
+              <p class="process-desc">
+                Deliver clean, developer-ready specs and refine the product based on real user feedback.
+              </p>
+            </div>
+            <span class="week-badge">week 2+</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section class="feedback" id="feedback" aria-labelledby="feedback-heading">
+      <div class="container">
+        <h2 class="section-heading" id="feedback-heading">Feedback by Great Persons</h2>
+
+        <div class="feedback-card">
+          <div class="feedback-content">
+            <blockquote class="feedback-quote">
+              <span class="drop-cap">W</span>orking with Pavan has been a great experience. He is always quick to respond and stands out for approaching design through customer journeys and storytelling rather than treating it as a collection of isolated screens. Throughout numerous walkthroughs, reference reviews, and evolving feedback, he has handled every change and iteration with remarkable patience. Rather than simply replicating examples, he takes the time to understand the reasoning behind them bringing different ideas together into a cohesive direction that genuinely feels like Axiora Pulse.
+            </blockquote>
+            <div class="feedback-signature">Axiora Global Solutions</div>
+          </div>
+
+          <div class="feedback-media">
+            <img src="assets/client-axiora.png" alt="Axiora Global Solutions logo" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Closing CTA Banner -->
+  <section class="closing-cta" aria-label="Closing call to action">
+    <img
+      src="assets/footer-landscape.jpg"
+      alt=""
+      class="closing-bg"
+      aria-hidden="true"
+    />
+    <div class="closing-content">
+      <h2 class="closing-title">
+        Let's make every customer experience<br />
+        better then the last, together
+      </h2>
+      <button type="button" class="btn-cta btn-black" data-open-quote>
+        <span>Get a Quote</span>
+        <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.25" />
+          <path d="M7.5 12.5L12.5 7.5M12.5 7.5H8.5M12.5 7.5V11.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </section>
+  </div>
+
+  <!-- Parallax Reveal Footer -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-inner">
+      <div class="footer-nav-row">
+        <div class="footer-col">
+          <h3 class="footer-col-title">Services</h3>
+          <ul class="footer-links">
+            <li><button type="button" data-capability="Product Design">Product Design</button></li>
+            <li><button type="button" data-capability="UI/UX Design">UI/UX Design</button></li>
+            <li><button type="button" data-capability="UX Research">UX Research</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#process">Approach</a></li>
+            <li><button type="button" data-open-quote>Get in touch</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-brand-row">
+        <div class="footer-mascot-wrap">
+          <img
+            src="assets/footer-mascot.png"
+            alt="Green portfolio mascot"
+            class="footer-mascot-img"
+          />
+          <svg
+            class="footer-eyes-overlay"
+            id="footerMascotSvg"
+            viewBox="0 0 404 452"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <defs>
+              <clipPath id="leftEyeClip">
+                <ellipse cx="159" cy="149" rx="50" ry="47" transform="rotate(-14 159 149)" />
+              </clipPath>
+              <clipPath id="rightEyeClip">
+                <ellipse cx="290" cy="165" rx="40" ry="48" transform="rotate(-10 290 165)" />
+              </clipPath>
+            </defs>
+
+            <g clip-path="url(#leftEyeClip)">
+              <circle
+                id="footerPupilLeft"
+                class="vec-pupil"
+                cx="159"
+                cy="149"
+                r="26"
+                fill="#0c0d0c"
+              />
+            </g>
+            <g clip-path="url(#rightEyeClip)">
+              <circle
+                id="footerPupilRight"
+                class="vec-pupil"
+                cx="290"
+                cy="165"
+                r="23"
+                fill="#0c0d0c"
+              />
+            </g>
+          </svg>
+        </div>
+
+        <div class="footer-wordmark">Portfolio</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Quote Modal -->
+  <div class="modal-backdrop" id="quoteModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle">
+      <button type="button" class="modal-close" id="closeQuoteModal" aria-label="Close modal">
+        &times;
+      </button>
+      <h3 class="modal-title" id="quoteModalTitle">Start a Project</h3>
+      <p class="modal-subtitle">Tell me a bit about your product and timeline.</p>
+      <form class="quote-form" id="quoteForm">
+        <label>
+          <span>Your Name</span>
+          <input type="text" name="name" placeholder="Alex Rivera" required />
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" placeholder="alex@company.com" required />
+        </label>
+        <label>
+          <span>Focus Area</span>
+          <select name="capability" id="quoteCapability">
+            <option value="UI/UX Design">UI/UX Design</option>
+            <option value="UX Research">UX Research</option>
+            <option value="Product Design">Product Design</option>
+          </select>
+        </label>
+        <label>
+          <span>Project Brief</span>
+          <textarea name="brief" rows="3" placeholder="Share your goals, product stage, or key challenges..." required></textarea>
+        </label>
+        <button type="submit" class="btn-cta btn-olive modal-submit">
+          <span>Send Request</span>
+        </button>
+        <p class="form-status" id="quoteStatus" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

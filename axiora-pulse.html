@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axiora Pulse — Case Study | Pavan Kumar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Red+Rose:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("portfolio-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="page-foreground" id="pageForeground">
+  <!-- Top Floating Navigation Pill -->
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <button
+        class="nav-pill-btn"
+        type="button"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="navMenuPanel"
+      >
+        <span class="nav-label">Projects</span>
+        <span class="nav-hamburger" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <div
+        class="nav-menu-panel"
+        id="navMenuPanel"
+        role="dialog"
+        aria-label="Site navigation menu"
+        hidden
+      >
+        <div class="nav-menu-header">
+          <span class="nav-menu-eyebrow">Menu</span>
+          <button type="button" class="nav-menu-close" id="navMenuClose" aria-label="Close menu">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="nav-menu-links" aria-label="Expanded navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="index.html#projects">Projects</a>
+          <a href="index.html#process">Approach</a>
+          <button type="button" class="nav-menu-link-btn" data-open-quote>Get in touch</button>
+        </nav>
+
+        <div class="nav-menu-contact">
+          <a href="tel:+918919858386">+91 - 8919858386</a>
+          <a href="mailto:pavan.dsgn@gmail.com">pavan.dsgn@gmail.com</a>
+        </div>
+
+        <button type="button" class="nav-menu-cta" data-open-quote>
+          <span>Get a Quote</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10.2" stroke="currentColor" stroke-width="1.35" />
+            <path d="M8.8 15.2L15.2 8.8M15.2 8.8H10.1M15.2 8.8V13.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <button
+      type="button"
+      class="theme-toggle"
+      id="themeToggle"
+      aria-label="Switch to dark theme"
+      aria-pressed="false"
+      title="Toggle light and dark theme"
+    >
+      <svg class="theme-icon theme-icon-moon" width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M30.4 27.2A9.8 9.8 0 0 1 20.8 17.6c0-1.24.23-2.42.66-3.51A10.2 10.2 0 1 0 33.91 26.54c-1.09.43-2.27.66-3.51.66Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <svg class="theme-icon theme-icon-sun" width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="5.4" stroke="currentColor" stroke-width="1.9" />
+        <path d="M24 12.5v3M24 32.5v3M12.5 24h3M32.5 24h3M15.9 15.9l2.1 2.1M30 30l2.1 2.1M32.1 15.9 30 18M18 30l-2.1 2.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- Case Study Hero -->
+    <section class="case-hero" id="case-hero">
+      <div class="container">
+        <a href="index.html#projects" class="case-back-link">
+          <span class="case-back-icon" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none">
+              <path d="M10.5 8H4.5M4.5 8L7.2 5.3M4.5 8L7.2 10.7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>Back</span>
+        </a>
+
+        <h1 class="case-title">Axiora Pulse</h1>
+        <p class="case-subtitle">Designing an AI-Powered Founder Intelligence Platform</p>
+
+        <div class="case-browser-wrap">
+          <div class="browser-window" data-browser-window aria-label="Axiora Pulse interactive screenshot browser">
+            <div class="browser-chrome">
+              <div class="browser-dots" aria-hidden="true">
+                <span class="browser-dot browser-dot-red"></span>
+                <span class="browser-dot browser-dot-yellow"></span>
+                <span class="browser-dot browser-dot-green"></span>
+              </div>
+
+              <div class="browser-nav-btns">
+                <button type="button" class="browser-nav-btn" data-bw-prev aria-label="Previous screen">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <button type="button" class="browser-nav-btn" data-bw-next aria-label="Next screen">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <button type="button" class="browser-nav-btn" data-bw-reload aria-label="Reload current screen">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M13 8a5 5 0 1 1-1.35-3.42M13 2.8v2.5h-2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="browser-address-bar" aria-live="polite">
+                <svg class="browser-lock-icon" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <rect x="3" y="6.2" width="8" height="5.3" rx="1.2" stroke="currentColor" stroke-width="1.2" />
+                  <path d="M4.8 6.2V4.7a2.2 2.2 0 0 1 4.4 0v1.5" stroke="currentColor" stroke-width="1.2" />
+                </svg>
+                <span class="browser-address-url" data-bw-url>https://pulse.axiora.ai/signup</span>
+                <span class="browser-address-count" data-bw-count>1 / 6</span>
+              </div>
+
+              <button type="button" class="browser-play-btn" data-bw-toggle aria-pressed="true" aria-label="Pause auto navigation">
+                Pause
+              </button>
+            </div>
+
+            <div class="browser-tabs" role="tablist" aria-label="Axiora Pulse screens">
+              <button
+                type="button"
+                class="browser-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-bw-tab="0"
+                data-url="https://pulse.axiora.ai/signup"
+                data-img="assets/axiora-ui-1.jpg"
+                data-alt="Axiora Pulse Turn Ideas into Business Model sign up screen"
+              >
+                Sign Up
+              </button>
+              <button
+                type="button"
+                class="browser-tab"
+                role="tab"
+                aria-selected="false"
+                data-bw-tab="1"
+                data-url="https://pulse.axiora.ai/onboarding"
+                data-img="assets/axiora-ui-2.png"
+                data-alt="Axiora Pulse onboarding question What should I call you screen"
+              >
+                Onboarding
+              </button>
+              <button
+                type="button"
+                class="browser-tab"
+                role="tab"
+                aria-selected="false"
+                data-bw-tab="2"
+                data-url="https://pulse.axiora.ai/workspace/idea"
+                data-img="assets/axiora-ui-3.png"
+                data-alt="Axiora Pulse Let's start with your idea dashboard screen"
+              >
+                Idea Hub
+              </button>
+              <button
+                type="button"
+                class="browser-tab"
+                role="tab"
+                aria-selected="false"
+                data-bw-tab="3"
+                data-url="https://pulse.axiora.ai/workspace/empty"
+                data-img="assets/axiora-ui-4.png"
+                data-alt="Axiora Pulse empty workspace Create Workspace screen"
+              >
+                Workspace
+              </button>
+              <button
+                type="button"
+                class="browser-tab"
+                role="tab"
+                aria-selected="false"
+                data-bw-tab="4"
+                data-url="https://pulse.axiora.ai/ai-mentor"
+                data-img="assets/axiora-ui-5.png"
+                data-alt="Axiora Pulse AI Mentor conversation screen"
+              >
+                AI Mentor
+              </button>
+              <button
+                type="button"
+                class="browser-tab"
+                role="tab"
+                aria-selected="false"
+                data-bw-tab="5"
+                data-url="https://pulse.axiora.ai/workspace/new"
+                data-img="assets/axiora-ui-6.png"
+                data-alt="Axiora Pulse Create Workspace form screen"
+              >
+                New Project
+              </button>
+            </div>
+
+            <div class="browser-viewport">
+              <img
+                src="assets/axiora-ui-1.jpg"
+                alt="Axiora Pulse Turn Ideas into Business Model sign up screen"
+                class="browser-screen-img"
+                data-bw-img
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Overview -->
+    <section class="case-section" aria-labelledby="overview-heading">
+      <div class="container">
+        <h2 class="section-heading" id="overview-heading">Project Overview</h2>
+
+        <div class="case-prose">
+          <p>
+            Turning a startup idea into a successful business involves more than just having a great idea. Founders need to validate their concepts, understand their target market, research competitors, gather customer feedback, plan their finances, and develop effective launch strategies.
+          </p>
+          <p>
+            However, these activities often require multiple tools, extensive research, and specialized knowledge. For early-stage founders, navigating all these processes independently can become overwhelming and make it difficult to move forward with confidence.
+          </p>
+          <h3 class="case-subhead">Core problem</h3>
+          <p>
+            Founders need a structured way to make informed startup decisions without getting lost in the complexity of building a business.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Challenge -->
+    <section class="case-section" aria-labelledby="challenge-heading">
+      <div class="container">
+        <h2 class="section-heading" id="challenge-heading">The Challenge</h2>
+
+        <div class="case-prose">
+          <ul class="case-list">
+            <li><strong>Simplifying Complexity:</strong> Making business-related information and processes easier to understand.</li>
+            <li><strong>Creating Guided Experiences:</strong> Helping founders navigate different stages of their startup journey.</li>
+            <li><strong>Organizing AI Capabilities:</strong> Presenting five specialized AI agents in a clear and accessible way.</li>
+            <li><strong>Building User Trust:</strong> Creating an interface that feels reliable when users interact with AI-generated insights.</li>
+            <li><strong>Maintaining Consistency:</strong> Connecting onboarding, dashboards, AI conversations, and workspace features into one cohesive experience.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Solution -->
+    <section class="case-section" aria-labelledby="solution-heading">
+      <div class="container">
+        <h2 class="section-heading" id="solution-heading">The Solution</h2>
+
+        <div class="case-prose">
+          <p>
+            I designed Axiora Pulse as an AI-powered Founder Intelligence platform centered around an AI Mentor that guides founders throughout their startup journey.
+          </p>
+          <p>The experience brings five specialized AI agents together:</p>
+          <ol class="case-ordered">
+            <li><strong>1. Idea Validation Agent</strong> &ndash; Helps founders evaluate and validate startup ideas.</li>
+            <li><strong>2. Market Analysis Agent</strong> &ndash; Provides insights into markets, competitors, and opportunities.</li>
+            <li><strong>3. Survey Intelligence Agent</strong> &ndash; Helps gather and understand customer feedback.</li>
+            <li><strong>4. Go-to-Market Agent</strong> &ndash; Supports positioning, marketing, and launch planning.</li>
+            <li><strong>5. Financial Intelligence Agent</strong> &ndash; Helps founders explore financial planning and projections.</li>
+          </ol>
+          <p>
+            The platform also includes a structured onboarding experience, a centralized founder workspace, and dedicated areas for startup intelligence, reports, and risk management.
+          </p>
+          <p>
+            The focus was to create a connected experience that transforms a complicated startup journey into a more guided and manageable process.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final UI Gallery -->
+    <section class="case-section" aria-labelledby="final-ui-heading">
+      <div class="container">
+        <h2 class="section-heading" id="final-ui-heading">Final UI</h2>
+
+        <div class="final-ui-board">
+          <div class="final-ui-grid">
+            <button type="button" class="ui-screen-card" data-ui-index="0" aria-label="Inspect Axiora Pulse sign up screen">
+              <img src="assets/axiora-ui-1.jpg" alt="Axiora Pulse Turn Ideas into Business Model sign up screen" />
+            </button>
+
+            <button type="button" class="ui-screen-card" data-ui-index="1" aria-label="Inspect Axiora Pulse onboarding question screen">
+              <img src="assets/axiora-ui-2.png" alt="Axiora Pulse onboarding question What should I call you screen" />
+            </button>
+
+            <button type="button" class="ui-screen-card" data-ui-index="2" aria-label="Inspect Axiora Pulse Let's start with your idea workspace">
+              <img src="assets/axiora-ui-3.png" alt="Axiora Pulse Let's start with your idea dashboard screen" />
+            </button>
+
+            <button type="button" class="ui-screen-card" data-ui-index="3" aria-label="Inspect Axiora Pulse empty workspace screen">
+              <img src="assets/axiora-ui-4.png" alt="Axiora Pulse empty workspace Create Workspace screen" />
+            </button>
+
+            <button type="button" class="ui-screen-card" data-ui-index="4" aria-label="Inspect Axiora Pulse AI Mentor chat screen">
+              <img src="assets/axiora-ui-5.png" alt="Axiora Pulse AI Mentor conversation screen" />
+            </button>
+
+            <button type="button" class="ui-screen-card" data-ui-index="5" aria-label="Inspect Axiora Pulse create workspace modal screen">
+              <img src="assets/axiora-ui-6.png" alt="Axiora Pulse Create Workspace form screen" />
+            </button>
+          </div>
+
+          <button type="button" class="btn-cta btn-olive final-ui-explore" id="exploreFinalUiBtn">
+            <span>Explore</span>
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.25" />
+              <path d="M7.5 12.5L12.5 7.5M12.5 7.5H8.5M12.5 7.5V11.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Metrics -->
+    <section class="case-metrics" aria-label="Project summary metrics">
+      <div class="container">
+        <div class="case-metrics-grid">
+          <div class="case-metric-item">
+            <div class="case-metric-value">UI UX Designer</div>
+            <div class="case-metric-label">Role</div>
+          </div>
+          <div class="case-metric-item">
+            <div class="case-metric-value">~25 Days</div>
+            <div class="case-metric-label">Timeline</div>
+          </div>
+          <div class="case-metric-item">
+            <div class="case-metric-value">3</div>
+            <div class="case-metric-label">Iterations</div>
+          </div>
+          <div class="case-metric-item">
+            <div class="case-metric-value">92%</div>
+            <div class="case-metric-label">Client Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Closing CTA Banner -->
+  <section class="closing-cta" aria-label="Closing call to action">
+    <img
+      src="assets/footer-landscape.jpg"
+      alt=""
+      class="closing-bg"
+      aria-hidden="true"
+    />
+    <div class="closing-content">
+      <h2 class="closing-title">
+        Let's make every customer experience<br />
+        better then the last, together
+      </h2>
+      <button type="button" class="btn-cta btn-black" data-open-quote>
+        <span>Get a Quote</span>
+        <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.25" />
+          <path d="M7.5 12.5L12.5 7.5M12.5 7.5H8.5M12.5 7.5V11.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </section>
+  </div>
+
+  <!-- Parallax Reveal Footer -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-inner">
+      <div class="footer-nav-row">
+        <div class="footer-col">
+          <h3 class="footer-col-title">Services</h3>
+          <ul class="footer-links">
+            <li><button type="button" data-capability="Product Design">Product Design</button></li>
+            <li><button type="button" data-capability="UI/UX Design">UI/UX Design</button></li>
+            <li><button type="button" data-capability="UX Research">UX Research</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="index.html#projects">Projects</a></li>
+            <li><a href="index.html#process">Approach</a></li>
+            <li><button type="button" data-open-quote>Get in touch</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-brand-row">
+        <div class="footer-mascot-wrap">
+          <img
+            src="assets/footer-mascot.png"
+            alt="Green portfolio mascot"
+            class="footer-mascot-img"
+          />
+          <svg
+            class="footer-eyes-overlay"
+            id="footerMascotSvg"
+            viewBox="0 0 404 452"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <defs>
+              <clipPath id="leftEyeClip">
+                <ellipse cx="159" cy="149" rx="50" ry="47" transform="rotate(-14 159 149)" />
+              </clipPath>
+              <clipPath id="rightEyeClip">
+                <ellipse cx="290" cy="165" rx="40" ry="48" transform="rotate(-10 290 165)" />
+              </clipPath>
+            </defs>
+
+            <g clip-path="url(#leftEyeClip)">
+              <circle
+                id="footerPupilLeft"
+                class="vec-pupil"
+                cx="159"
+                cy="149"
+                r="26"
+                fill="#0c0d0c"
+              />
+            </g>
+            <g clip-path="url(#rightEyeClip)">
+              <circle
+                id="footerPupilRight"
+                class="vec-pupil"
+                cx="290"
+                cy="165"
+                r="23"
+                fill="#0c0d0c"
+              />
+            </g>
+          </svg>
+        </div>
+
+        <div class="footer-wordmark">Portfolio</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Final UI Preview Modal -->
+  <div class="modal-backdrop" id="uiLightboxModal" hidden>
+    <div class="modal-dialog modal-dialog-ui" role="dialog" aria-modal="true" aria-labelledby="uiLightboxTitle">
+      <button type="button" class="modal-close" id="closeUiLightbox" aria-label="Close UI preview">
+        &times;
+      </button>
+      <h3 class="modal-title" id="uiLightboxTitle">Axiora Pulse — Screen Preview</h3>
+      <p class="modal-subtitle" id="uiLightboxCaption">Screen 1 of 6</p>
+      <div class="ui-lightbox-stage" id="uiLightboxStage"></div>
+      <div class="ui-lightbox-controls">
+        <button type="button" class="btn-cta btn-olive" id="uiLightboxPrev">Previous</button>
+        <button type="button" class="btn-cta btn-olive" id="uiLightboxNext">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Quote Modal -->
+  <div class="modal-backdrop" id="quoteModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle">
+      <button type="button" class="modal-close" id="closeQuoteModal" aria-label="Close modal">
+        &times;
+      </button>
+      <h3 class="modal-title" id="quoteModalTitle">Start a Project</h3>
+      <p class="modal-subtitle">Tell me a bit about your product and timeline.</p>
+      <form class="quote-form" id="quoteForm">
+        <label>
+          <span>Your Name</span>
+          <input type="text" name="name" placeholder="Alex Rivera" required />
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" placeholder="alex@company.com" required />
+        </label>
+        <label>
+          <span>Focus Area</span>
+          <select name="capability" id="quoteCapability">
+            <option value="UI/UX Design">UI/UX Design</option>
+            <option value="UX Research">UX Research</option>
+            <option value="Product Design">Product Design</option>
+          </select>
+        </label>
+        <label>
+          <span>Project Brief</span>
+          <textarea name="brief" rows="3" placeholder="Share your goals, product stage, or key challenges..." required></textarea>
+        </label>
+        <button type="submit" class="btn-cta btn-olive modal-submit">
+          <span>Send Request</span>
+        </button>
+        <p class="form-status" id="quoteStatus" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

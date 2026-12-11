@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Pavan Kumar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Red+Rose:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("portfolio-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="page-foreground" id="pageForeground">
+  <!-- Top Floating Navigation Pill -->
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <button
+        class="nav-pill-btn"
+        type="button"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="navMenuPanel"
+      >
+        <span class="nav-label">About</span>
+        <span class="nav-hamburger" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <div
+        class="nav-menu-panel"
+        id="navMenuPanel"
+        role="dialog"
+        aria-label="Site navigation menu"
+        hidden
+      >
+        <div class="nav-menu-header">
+          <span class="nav-menu-eyebrow">Menu</span>
+          <button type="button" class="nav-menu-close" id="navMenuClose" aria-label="Close menu">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="nav-menu-links" aria-label="Expanded navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#process">Approach</a>
+          <button type="button" class="nav-menu-link-btn" data-open-quote>Get in touch</button>
+        </nav>
+
+        <div class="nav-menu-contact">
+          <a href="tel:+918919858386">+91 - 8919858386</a>
+          <a href="mailto:pavan.dsgn@gmail.com">pavan.dsgn@gmail.com</a>
+        </div>
+
+        <button type="button" class="nav-menu-cta" data-open-quote>
+          <span>Get a Quote</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10.2" stroke="currentColor" stroke-width="1.35" />
+            <path d="M8.8 15.2L15.2 8.8M15.2 8.8H10.1M15.2 8.8V13.9" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <button
+      type="button"
+      class="theme-toggle"
+      id="themeToggle"
+      aria-label="Switch to dark theme"
+      aria-pressed="false"
+      title="Toggle light and dark theme"
+    >
+      <svg class="theme-icon theme-icon-moon" width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M30.4 27.2A9.8 9.8 0 0 1 20.8 17.6c0-1.24.23-2.42.66-3.51A10.2 10.2 0 1 0 33.91 26.54c-1.09.43-2.27.66-3.51.66Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <svg class="theme-icon theme-icon-sun" width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="5.4" stroke="currentColor" stroke-width="1.9" />
+        <path d="M24 12.5v3M24 32.5v3M12.5 24h3M32.5 24h3M15.9 15.9l2.1 2.1M30 30l2.1 2.1M32.1 15.9 30 18M18 30l-2.1 2.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- About Hero -->
+    <section class="about-hero" id="about-hero">
+      <div class="container about-hero-inner">
+        <h1 class="about-hero-title">Pavan Kumar</h1>
+
+        <div class="about-portrait-wrap">
+          <div
+            class="ripple-distortion about-portrait"
+            data-ripple-distortion
+            data-src="assets/pavan-portrait.png"
+            data-brush-size="150"
+            data-strength="0.22"
+            data-swirl="1"
+            data-rings="4"
+            data-glint="0.22"
+            data-trigger="both"
+            data-grayscale="true"
+            data-quality="medium"
+          >
+            <img
+              src="assets/pavan-portrait.png"
+              alt="Pavan Kumar portrait"
+              class="about-portrait-img"
+            />
+          </div>
+          <button
+            type="button"
+            class="resume-seal"
+            id="openResumeBtn"
+            aria-label="Open Resume"
+          >
+            <svg viewBox="-6 -6 132 132" fill="none" aria-hidden="true">
+              <path
+                d="M 60.00 14.00 Q 79.16 1.03 87.04 22.79 Q 110.16 23.56 103.75 45.79 Q 122.00 60.00 103.75 74.21 Q 110.16 96.44 87.04 97.21 Q 79.16 118.97 60.00 106.00 Q 40.84 118.97 32.96 97.21 Q 9.84 96.44 16.25 74.21 Q -2.00 60.00 16.25 45.79 Q 9.84 23.56 32.96 22.79 Q 40.84 1.03 60.00 14.00 Z"
+                fill="#48573a"
+              />
+            </svg>
+            <span class="resume-seal-text">Resume</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Career Experience Section -->
+    <section class="career" id="career" aria-labelledby="career-heading">
+      <div class="container">
+        <h2 class="section-heading" id="career-heading">Career Experience</h2>
+
+        <div class="timeline-grid">
+          <article class="timeline-card">
+            <div class="timeline-head">
+              <div class="timeline-logo logo-enut" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M13 31 A14 14 0 0 1 30 11" stroke="#141614" stroke-width="3.2" stroke-linecap="round" />
+                  <path d="M35 17 A14 14 0 0 1 18 37" stroke="#141614" stroke-width="3.2" stroke-linecap="round" />
+                  <path d="M19 23 C19 18 24 15.5 28.5 18 C31.5 19.6 31.5 24 27 25.5 C24.5 26.2 21.5 25.5 20.5 24" stroke="#a6ce39" stroke-width="2.6" stroke-linecap="round" />
+                  <path d="M26 19.5 C20.5 21 18 26.5 21 30 C23.5 32.5 28.5 31.5 30.5 28.5" stroke="#196b88" stroke-width="2.6" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="timeline-meta">
+                <h3 class="timeline-title">ENut Technologies Pvt Ltd</h3>
+                <p class="timeline-sub">UI/UX Designer</p>
+                <p class="timeline-date">Jun 2025 - Dec 2025</p>
+              </div>
+            </div>
+            <p class="timeline-desc">
+              Supported the design team at Enut Technologies by conducting UX research to identify usability gaps and collaborating with senior designers to craft clean, consistent UI screens.
+            </p>
+          </article>
+
+          <article class="timeline-card">
+            <div class="timeline-head">
+              <div class="timeline-logo logo-skewb">
+                <img src="assets/logo-skewb.png" alt="Skewb Analytics logo" />
+              </div>
+              <div class="timeline-meta">
+                <h3 class="timeline-title">Skewb Analytics</h3>
+                <p class="timeline-sub">UI/UX Designer</p>
+                <p class="timeline-date">Mar 2026 &ndash; May 2026</p>
+              </div>
+            </div>
+            <p class="timeline-desc">
+              Redesigned a data analytics platform through UX research&mdash;improving visual hierarchy, user flows, and product communication with motion graphics.
+            </p>
+          </article>
+
+          <article class="timeline-card">
+            <div class="timeline-head">
+              <div class="timeline-logo logo-globus">
+                <img src="assets/logo-iglobus.png" alt="iGLOBUS Corporate Consulting logo" />
+              </div>
+              <div class="timeline-meta">
+                <h3 class="timeline-title">iGLOBUS Corporate Consulting</h3>
+                <p class="timeline-sub">UI/UX Designer</p>
+                <p class="timeline-date">Jun 2026 &ndash; Oct 2026</p>
+              </div>
+            </div>
+            <p class="timeline-desc">
+              Designed end-to-end SaaS dashboards, mobile apps, and responsive websites turning product requirements into consistent cross-platform UI patterns and prototypes.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Journey Section -->
+    <section class="academic" id="academic" aria-labelledby="academic-heading">
+      <div class="container">
+        <h2 class="section-heading" id="academic-heading">Academic Journey</h2>
+
+        <div class="timeline-grid">
+          <article class="timeline-card timeline-card-compact">
+            <div class="timeline-head">
+              <div class="timeline-logo logo-academic">
+                <img src="assets/logo-ssc.png" alt="Government of Andhra Pradesh SSC logo" />
+              </div>
+              <div class="timeline-meta">
+                <h3 class="timeline-title">Vignan Durga High School</h3>
+                <p class="timeline-sub">SSC</p>
+                <p class="timeline-date">2019</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-card timeline-card-compact">
+            <div class="timeline-head">
+              <div class="timeline-logo logo-academic">
+                <img src="assets/logo-bieap.png" alt="Board of Intermediate Education Andhra Pradesh logo" />
+              </div>
+              <div class="timeline-meta">
+                <h3 class="timeline-title">SSS Junior College</h3>
+                <p class="timeline-sub">Intermediate</p>
+                <p class="timeline-date">2021</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-card timeline-card-compact">
+            <div class="timeline-head">
+              <div class="timeline-logo logo-academic">
+                <img src="assets/logo-vlits.png" alt="Vignan's Lara Institute of Technology and Science logo" />
+              </div>
+              <div class="timeline-meta">
+                <h3 class="timeline-title">VLITS</h3>
+                <p class="timeline-sub">B.Tech</p>
+                <p class="timeline-date">2021 - 2025</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <h2 class="section-heading" id="projects-heading">Projects</h2>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-thumb">
+              <img
+                src="assets/project-axiora.jpg"
+                alt="Axiora Pulse desktop dashboard interface on blue studio background"
+              />
+            </div>
+            <h3 class="project-title">Axiora Pulse</h3>
+            <p class="project-desc">
+              Axiora Pulse helps founders quickly turn ideas into reality using AI.
+            </p>
+          </article>
+
+          <article class="project-card">
+            <a href="karnik-app.html" class="project-card-link">
+              <div class="project-thumb">
+                <img
+                  src="assets/project-karnik-app.jpg"
+                  alt="Karnik mobile app interface shown on smartphone in dark studio lighting"
+                />
+              </div>
+              <h3 class="project-title">Karnik - Mobile App</h3>
+              <p class="project-desc">
+                A mobile app built for managing car washing, detailing bookings, and doorstep vehicle care.
+              </p>
+            </a>
+          </article>
+
+          <article class="project-card">
+            <a href="karnik-website.html" class="project-card-link">
+              <div class="project-thumb">
+                <img
+                  src="assets/project-karnik-web.jpg"
+                  alt="Karnik website interface displayed on laptop resting on concrete block"
+                />
+              </div>
+              <h3 class="project-title">Karnik - Website</h3>
+              <p class="project-desc">
+                A sleek digital experience showcasing premium automotive care, transparent pricing, and instant booking.
+              </p>
+            </a>
+          </article>
+        </div>
+
+        <div class="projects-more-wrap">
+          <a href="index.html#projects" class="projects-more-btn">
+            <span>Take a tour for all projects</span>
+            <svg class="chevron-icon" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section class="tools" id="tools" aria-labelledby="tools-heading">
+      <div class="container">
+        <h2 class="section-heading" id="tools-heading">Tools</h2>
+        <div class="tools-grid" role="list" aria-label="Design and productivity tools">
+          <!-- 1. Figma -->
+          <div class="tool-tile" role="listitem" aria-label="Figma" title="Figma">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#1E1E1E" />
+              <path d="M25.5 32a5.5 5.5 0 0 1 5.5-5.5h5.5V37.5H31a5.5 5.5 0 0 1-5.5-5.5Z" fill="#A259FF" />
+              <path d="M25.5 21a5.5 5.5 0 0 1 5.5-5.5h5.5v11H31A5.5 5.5 0 0 1 25.5 21Z" fill="#F24E1E" />
+              <path d="M36.5 15.5H42a5.5 5.5 0 1 1 0 11h-5.5v-11Z" fill="#FF7262" />
+              <circle cx="42" cy="32" r="5.5" fill="#1ABCFE" />
+              <path d="M25.5 43a5.5 5.5 0 0 1 5.5-5.5h5.5V43a5.5 5.5 0 1 1-11 0Z" fill="#0ACF83" />
+            </svg>
+          </div>
+
+          <!-- 2. Framer -->
+          <div class="tool-tile" role="listitem" aria-label="Framer" title="Framer">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#050505" />
+              <path d="M21 15h22v11H32L21 15Zm0 11h11l11 11H21V26Zm0 11h11v12L21 37Z" fill="#FFFFFF" />
+            </svg>
+          </div>
+
+          <!-- 3. Sketch -->
+          <div class="tool-tile" role="listitem" aria-label="Sketch" title="Sketch">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#F7F7F5" />
+              <polygon points="32,50 13,28 21,16 32,14.5 43,16 51,28" fill="#FDB300" />
+              <polygon points="13,28 32,50 20.5,28" fill="#EA6C00" />
+              <polygon points="51,28 32,50 43.5,28" fill="#EA6C00" />
+              <polygon points="20.5,28 43.5,28 32,50" fill="#FDAD00" />
+              <polygon points="32,14.5 21,16 20.5,28" fill="#FDD231" />
+              <polygon points="32,14.5 43,16 43.5,28" fill="#FDD231" />
+              <polygon points="32,14.5 20.5,28 43.5,28" fill="#FEEEB7" />
+            </svg>
+          </div>
+
+          <!-- 4. Balsamiq -->
+          <div class="tool-tile" role="listitem" aria-label="Balsamiq" title="Balsamiq">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#CC0202" />
+              <rect x="14" y="16" width="36" height="32" rx="4" fill="#FFFFFF" />
+              <path d="M14 23h36" stroke="#CC0202" stroke-width="2" />
+              <circle cx="24" cy="32" r="2.2" fill="#CC0202" />
+              <circle cx="40" cy="32" r="2.2" fill="#CC0202" />
+              <path d="M22.5 38.5C25.5 42.5 38.5 42.5 41.5 38.5" stroke="#CC0202" stroke-width="2.8" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <!-- 5. Maze -->
+          <div class="tool-tile" role="listitem" aria-label="Maze" title="Maze">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#0B5CFF" />
+              <path d="M16 41V25c0-3.2 4.2-4.4 5.9-1.6l6.7 10.6c1.5 2.4 5.3 2.4 6.8 0l6.7-10.6C43.8 20.6 48 21.8 48 25v16" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <!-- 6. Miro -->
+          <div class="tool-tile" role="listitem" aria-label="Miro" title="Miro">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#FFD02F" />
+              <path d="M43.8 16H37.9l4.9 8.7L33 16h-5.9l5.3 10.8L22.2 16H16l5.6 13.7L16 48h6.2l10.2-19.2L27.1 48H33l9.8-21.1L37.9 48h5.9L51 22.8 43.8 16Z" fill="#050038" />
+            </svg>
+          </div>
+
+          <!-- 7. Adobe XD -->
+          <div class="tool-tile" role="listitem" aria-label="Adobe XD" title="Adobe XD">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#470137" />
+              <text x="32" y="40.5" text-anchor="middle" fill="#FF61F6" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="-0.5">Xd</text>
+            </svg>
+          </div>
+
+          <!-- 8. ProtoPie -->
+          <div class="tool-tile" role="listitem" aria-label="ProtoPie" title="ProtoPie">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#FA5A50" />
+              <path d="M21 19l23 8.8-13.5 18.2L21 19Z" fill="#FFFFFF" />
+              <path d="M30.5 46l-4.2-10.2L44 27.8 30.5 46Z" fill="#FFD5D2" />
+            </svg>
+          </div>
+
+          <!-- 9. Adobe After Effects -->
+          <div class="tool-tile" role="listitem" aria-label="Adobe After Effects" title="Adobe After Effects">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#00005B" />
+              <text x="32" y="40.5" text-anchor="middle" fill="#9999FF" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="-0.5">Ae</text>
+            </svg>
+          </div>
+
+          <!-- 10. Adobe Photoshop -->
+          <div class="tool-tile" role="listitem" aria-label="Adobe Photoshop" title="Adobe Photoshop">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#001E36" />
+              <text x="32" y="40.5" text-anchor="middle" fill="#31A8FF" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="-0.5">Ps</text>
+            </svg>
+          </div>
+
+          <!-- 11. Google Stitch -->
+          <div class="tool-tile" role="listitem" aria-label="Google Stitch" title="Google Stitch">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#F4F6FA" />
+              <path d="M32 14c1.6 7.8 5.2 11.4 13 13-7.8 1.6-11.4 5.2-13 13-1.6-7.8-5.2-11.4-13-13 7.8-1.6 11.4-5.2 13-13Z" fill="#4285F4" />
+              <path d="M44.5 34c1 4.2 3 6.2 7.2 7.2-4.2 1-6.2 3-7.2 7.2-1-4.2-3-6.2-7.2-7.2 4.2-1 6.2-3 7.2-7.2Z" fill="#34A853" />
+              <path d="M21 37c.8 3.2 2.3 4.7 5.5 5.5-3.2.8-4.7 2.3-5.5 5.5-.8-3.2-2.3-4.7-5.5-5.5 3.2-.8 4.7-2.3 5.5-5.5Z" fill="#FBBC05" />
+              <circle cx="44" cy="18" r="3" fill="#EA4335" />
+            </svg>
+          </div>
+
+          <!-- 12. Relume -->
+          <div class="tool-tile" role="listitem" aria-label="Relume" title="Relume">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#111111" />
+              <path d="M22 18h14a8 8 0 0 1 0 16h-6l12 12h-8.5L22 34.5V46h-6V18h6Zm0 10.5h13a2.8 2.8 0 0 0 0-5.6H22v5.6Z" fill="#FFFFFF" />
+            </svg>
+          </div>
+
+          <!-- 13. Zeplin -->
+          <div class="tool-tile" role="listitem" aria-label="Zeplin" title="Zeplin">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#FFF7E2" />
+              <ellipse cx="33" cy="31" rx="16.5" ry="10.5" fill="#FDBD39" />
+              <path d="M16.5 31c0-3.2 1.8-6.2 4.8-8.2 3.2 2.2 4.6 5.2 4.6 8.2s-1.4 6-4.6 8.2c-3-2-4.8-5-4.8-8.2Z" fill="#F5A623" />
+              <path d="M36 20.7c3.6.7 6.8 2.4 9.2 4.9-2.8-1-5.9-1.2-9.2-.7v-4.2Z" fill="#EE6723" />
+              <path d="M17.5 28.5 11 24.5v13l6.5-4v-5Z" fill="#EE6723" />
+              <rect x="27" y="41" width="11" height="4.5" rx="2" fill="#8B572A" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process" id="process" aria-labelledby="process-heading">
+      <div class="container">
+        <h2 class="section-heading" id="process-heading">A Process that i follow</h2>
+
+        <div class="process-grid">
+          <article class="process-card">
+            <div class="process-card-body">
+              <h3 class="process-title">Discover &amp; Audit</h3>
+              <p class="process-desc">
+                Understand business goals, map user pain points, and audit existing flows to spot friction early.
+              </p>
+            </div>
+            <span class="week-badge">week 1+</span>
+          </article>
+
+          <article class="process-card">
+            <div class="process-card-body">
+              <h3 class="process-title">Structure &amp; Flow</h3>
+              <p class="process-desc">
+                Organize information architecture, user journeys, and low-fidelity wireframes to get the logic right first.
+              </p>
+            </div>
+            <span class="week-badge">week 1+</span>
+          </article>
+
+          <article class="process-card">
+            <div class="process-card-body">
+              <h3 class="process-title">Design &amp; Prototype</h3>
+              <p class="process-desc">
+                Craft high-contrast UI, scalable Figma components, and interactive prototypes to validate the experience.
+              </p>
+            </div>
+            <span class="week-badge">week 2-3+</span>
+          </article>
+
+          <article class="process-card">
+            <div class="process-card-body">
+              <h3 class="process-title">Handoff &amp; Iterate</h3>
+              <p class="process-desc">
+                Deliver clean, developer-ready specs and refine the product based on real user feedback.
+              </p>
+            </div>
+            <span class="week-badge">week 2+</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Closing CTA Banner -->
+  <section class="closing-cta" aria-label="Closing call to action">
+    <img
+      src="assets/footer-landscape.jpg"
+      alt=""
+      class="closing-bg"
+      aria-hidden="true"
+    />
+    <div class="closing-content">
+      <h2 class="closing-title">
+        Let's make every customer experience<br />
+        better then the last, together
+      </h2>
+      <button type="button" class="btn-cta btn-black" data-open-quote>
+        <span>Get a Quote</span>
+        <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.25" />
+          <path d="M7.5 12.5L12.5 7.5M12.5 7.5H8.5M12.5 7.5V11.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </section>
+  </div>
+
+  <!-- Parallax Reveal Footer -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-inner">
+      <div class="footer-nav-row">
+        <div class="footer-col">
+          <h3 class="footer-col-title">Services</h3>
+          <ul class="footer-links">
+            <li><button type="button" data-capability="Product Design">Product Design</button></li>
+            <li><button type="button" data-capability="UI/UX Design">UI/UX Design</button></li>
+            <li><button type="button" data-capability="UX Research">UX Research</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-col-title">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#about-hero">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#process">Approach</a></li>
+            <li><button type="button" data-open-quote>Get in touch</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-brand-row">
+        <div class="footer-mascot-wrap">
+          <img
+            src="assets/footer-mascot.png"
+            alt="Green portfolio mascot"
+            class="footer-mascot-img"
+          />
+          <svg
+            class="footer-eyes-overlay"
+            id="footerMascotSvg"
+            viewBox="0 0 404 452"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <defs>
+              <clipPath id="leftEyeClip">
+                <ellipse cx="159" cy="149" rx="50" ry="47" transform="rotate(-14 159 149)" />
+              </clipPath>
+              <clipPath id="rightEyeClip">
+                <ellipse cx="290" cy="165" rx="40" ry="48" transform="rotate(-10 290 165)" />
+              </clipPath>
+            </defs>
+
+            <g clip-path="url(#leftEyeClip)">
+              <circle
+                id="footerPupilLeft"
+                class="vec-pupil"
+                cx="159"
+                cy="149"
+                r="26"
+                fill="#0c0d0c"
+              />
+            </g>
+            <g clip-path="url(#rightEyeClip)">
+              <circle
+                id="footerPupilRight"
+                class="vec-pupil"
+                cx="290"
+                cy="165"
+                r="23"
+                fill="#0c0d0c"
+              />
+            </g>
+          </svg>
+        </div>
+
+        <div class="footer-wordmark">Portfolio</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Resume Preview Modal -->
+  <div class="modal-backdrop" id="resumeModal" hidden>
+    <div class="modal-dialog modal-dialog-wide" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle">
+      <button type="button" class="modal-close" id="closeResumeModal" aria-label="Close resume modal">
+        &times;
+      </button>
+      <h3 class="modal-title" id="resumeModalTitle">Pavan Kumar — Resume</h3>
+      <p class="modal-subtitle">UI/UX &amp; Product Designer &bull; +91 8919858386 &bull; pavan.dsgn@gmail.com</p>
+      <div class="resume-preview-body">
+        <div class="resume-block">
+          <h4>Experience</h4>
+          <ul>
+            <li><strong>iGLOBUS Corporate Consulting</strong> — UI/UX Designer (Jun 2026 – Oct 2026)</li>
+            <li><strong>Skewb Analytics</strong> — UI/UX Designer (Mar 2026 – May 2026)</li>
+            <li><strong>ENut Technologies Pvt Ltd</strong> — UI/UX Designer (Jun 2025 – Dec 2025)</li>
+          </ul>
+        </div>
+        <div class="resume-block">
+          <h4>Education</h4>
+          <ul>
+            <li><strong>VLITS</strong> — B.Tech (2021 – 2025)</li>
+            <li><strong>SSS Junior College</strong> — Intermediate (2021)</li>
+            <li><strong>Vignan Durga High School</strong> — SSC (2019)</li>
+          </ul>
+        </div>
+        <div class="resume-actions">
+          <button type="button" class="btn-cta btn-olive" id="printResumeBtn">
+            <span>Print / Save as PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Quote Modal -->
+  <div class="modal-backdrop" id="quoteModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle">
+      <button type="button" class="modal-close" id="closeQuoteModal" aria-label="Close modal">
+        &times;
+      </button>
+      <h3 class="modal-title" id="quoteModalTitle">Start a Project</h3>
+      <p class="modal-subtitle">Tell me a bit about your product and timeline.</p>
+      <form class="quote-form" id="quoteForm">
+        <label>
+          <span>Your Name</span>
+          <input type="text" name="name" placeholder="Alex Rivera" required />
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" placeholder="alex@company.com" required />
+        </label>
+        <label>
+          <span>Focus Area</span>
+          <select name="capability" id="quoteCapability">
+            <option value="UI/UX Design">UI/UX Design</option>
+            <option value="UX Research">UX Research</option>
+            <option value="Product Design">Product Design</option>
+          </select>
+        </label>
+        <label>
+          <span>Project Brief</span>
+          <textarea name="brief" rows="3" placeholder="Share your goals, product stage, or key challenges..." required></textarea>
+        </label>
+        <button type="submit" class="btn-cta btn-olive modal-submit">
+          <span>Send Request</span>
+        </button>
+        <p class="form-status" id="quoteStatus" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/pavan-portrait-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
