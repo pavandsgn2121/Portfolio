@@ -145,12 +145,77 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   if (quoteForm) {
-    quoteForm.addEventListener("submit", (e) => {
+    quoteForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const submitBtn = quoteForm.querySelector('button[type="submit"]');
+      const submitSpan = submitBtn ? submitBtn.querySelector("span") : null;
+      const formData = new FormData(quoteForm);
+      const name = String(formData.get("name") || "").trim();
+      const email = String(formData.get("email") || "").trim();
+      const capability = String(formData.get("capability") || "UI/UX Design").trim();
+      const brief = String(formData.get("brief") || "").trim();
+
+      if (!name || !email || !brief) return;
+
+      const recipient = "pavan.dsgn@gmail.com";
+      const subject = `New Portfolio Inquiry (${capability}) from ${name}`;
+
       if (quoteStatus) {
-        quoteStatus.textContent = "Thanks! Your inquiry has been recorded.";
+        quoteStatus.classList.remove("is-error");
+        quoteStatus.textContent = "Sending your request...";
       }
-      quoteForm.reset();
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitSpan) submitSpan.textContent = "Sending...";
+
+      // FormSubmit requires an http(s) origin; use mailto fallback on file:// previews
+      if (window.location.protocol === "file:") {
+        const body = `Name: ${name}\nEmail: ${email}\nFocus Area: ${capability}\n\nProject Brief:\n${brief}`;
+        window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        if (quoteStatus) {
+          quoteStatus.textContent = "Opened your email app to send directly to pavan.dsgn@gmail.com.";
+        }
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitSpan) submitSpan.textContent = "Send Request";
+        quoteForm.reset();
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${recipient}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            capability,
+            message: brief,
+            _subject: subject,
+            _replyto: email,
+            _template: "table"
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === "false" || data.success === false) {
+          throw new Error(data.message || "Delivery failed");
+        }
+        if (quoteStatus) {
+          quoteStatus.textContent = "Thanks! Your message has been sent to pavan.dsgn@gmail.com.";
+        }
+        quoteForm.reset();
+      } catch (_err) {
+        const body = `Name: ${name}\nEmail: ${email}\nFocus Area: ${capability}\n\nProject Brief:\n${brief}`;
+        window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        if (quoteStatus) {
+          quoteStatus.classList.add("is-error");
+          quoteStatus.textContent = "Direct send failed—opening your email client to reach pavan.dsgn@gmail.com.";
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitSpan) submitSpan.textContent = "Send Request";
+      }
     });
   }
 

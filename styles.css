@@ -1025,9 +1025,17 @@ main {
 .footer-brand-row {
   display: flex;
   align-items: flex-end;
+  justify-content: space-between;
   gap: clamp(20px, 3vw, 44px);
   transform: translate3d(0, calc((1 - var(--footer-p)) * 64px), 0);
   will-change: transform;
+}
+
+.footer-brand-left {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(20px, 3vw, 44px);
+  min-width: 0;
 }
 
 .footer-mascot-wrap {
@@ -1058,12 +1066,49 @@ main {
 .footer-wordmark {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(3.6rem, 11vw, 9.6rem);
-  line-height: 0.88;
+  font-size: clamp(3.6rem, 10.8vw, 9.5rem);
+  line-height: 0.78;
   letter-spacing: -0.025em;
   color: var(--footer-wordmark);
   font-feature-settings: "liga" 1, "dlig" 1, "calt" 1;
   user-select: none;
+}
+
+.footer-social-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  flex-shrink: 0;
+  padding-bottom: 4px;
+}
+
+.footer-social-link {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.footer-social-link:hover {
+  transform: translateY(-2px);
+  opacity: 0.72;
+}
+
+.footer-social-link svg,
+.footer-social-link img {
+  width: 48px;
+  height: 48px;
+  display: block;
+  object-fit: contain;
+}
+
+:root[data-theme="dark"] .footer-social-link img {
+  filter: brightness(0) invert(1);
 }
 
 /* ===========================
@@ -1165,8 +1210,16 @@ main {
 .form-status {
   margin: 2px 0 0;
   font-size: 12.5px;
-  color: var(--olive);
+  color: var(--badge-ink);
   min-height: 18px;
+}
+
+.form-status.is-error {
+  color: #b43c32;
+}
+
+:root[data-theme="dark"] .form-status.is-error {
+  color: #f28b82;
 }
 
 /* ===========================
@@ -1260,12 +1313,28 @@ main {
   }
 
   .footer-brand-row {
-    align-items: center;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
     gap: 16px;
+  }
+
+  .footer-brand-left {
+    align-items: flex-end;
+    gap: 14px;
   }
 
   .footer-mascot-wrap {
     width: 86px;
+  }
+
+  .footer-wordmark {
+    font-size: clamp(2.8rem, 11vw, 4.4rem);
+  }
+
+  .footer-social-row {
+    gap: 10px;
+    padding-bottom: 0;
   }
 
   .nav-menu-panel {
