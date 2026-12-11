@@ -147,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (quoteForm) {
     // Optional: paste your free Web3Forms key from https://web3forms.com (for pavan.dsgn@gmail.com)
     // to send silently in the background without opening the visitor's email client.
-    const WEB3FORMS_ACCESS_KEY = "";
+    const WEB3FORMS_ACCESS_KEY = "cac3c46a-8ea3-4906-8032-f553b9e44bec";
 
     quoteForm.addEventListener("submit", async (e) => {
       e.preventDefault();
