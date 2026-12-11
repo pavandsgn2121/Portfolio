@@ -145,6 +145,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   if (quoteForm) {
+    // Optional: paste your free Web3Forms key from https://web3forms.com (for pavan.dsgn@gmail.com)
+    // to send silently in the background without opening the visitor's email client.
+    const WEB3FORMS_ACCESS_KEY = "";
+
     quoteForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const submitBtn = quoteForm.querySelector('button[type="submit"]');
@@ -159,6 +163,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const recipient = "pavan.dsgn@gmail.com";
       const subject = `New Portfolio Inquiry (${capability}) from ${name}`;
+      const body = `Name: ${name}\nEmail: ${email}\nFocus Area: ${capability}\n\nProject Brief:\n${brief}`;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
       if (quoteStatus) {
         quoteStatus.classList.remove("is-error");
@@ -167,38 +174,56 @@ document.addEventListener("DOMContentLoaded", () => {
       if (submitBtn) submitBtn.disabled = true;
       if (submitSpan) submitSpan.textContent = "Sending...";
 
-      // FormSubmit requires an http(s) origin; use mailto fallback on file:// previews
-      if (window.location.protocol === "file:") {
-        const body = `Name: ${name}\nEmail: ${email}\nFocus Area: ${capability}\n\nProject Brief:\n${brief}`;
-        window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const openEmailDraft = (note) => {
+        window.location.href = mailtoUrl;
         if (quoteStatus) {
-          quoteStatus.textContent = "Opened your email app to send directly to pavan.dsgn@gmail.com.";
+          quoteStatus.textContent = "";
+          const span = document.createElement("span");
+          span.textContent = `${note} `;
+          const link = document.createElement("a");
+          link.href = gmailUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Send via Gmail";
+          link.style.color = "inherit";
+          link.style.fontWeight = "600";
+          link.style.textDecoration = "underline";
+          quoteStatus.appendChild(span);
+          quoteStatus.appendChild(link);
         }
+      };
+
+      if (!WEB3FORMS_ACCESS_KEY) {
+        openEmailDraft("Ready to send to pavan.dsgn@gmail.com.");
         if (submitBtn) submitBtn.disabled = false;
         if (submitSpan) submitSpan.textContent = "Send Request";
         quoteForm.reset();
         return;
       }
 
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${recipient}`, {
+        const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json"
           },
+          signal: controller.signal,
           body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
             name,
             email,
-            capability,
+            subject,
+            focus_area: capability,
             message: brief,
-            _subject: subject,
-            _replyto: email,
-            _template: "table"
+            replyto: email
           })
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || data.success === "false" || data.success === false) {
+        if (!res.ok || !data.success) {
           throw new Error(data.message || "Delivery failed");
         }
         if (quoteStatus) {
@@ -206,13 +231,12 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         quoteForm.reset();
       } catch (_err) {
-        const body = `Name: ${name}\nEmail: ${email}\nFocus Area: ${capability}\n\nProject Brief:\n${brief}`;
-        window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         if (quoteStatus) {
           quoteStatus.classList.add("is-error");
-          quoteStatus.textContent = "Direct send failed—opening your email client to reach pavan.dsgn@gmail.com.";
         }
+        openEmailDraft("Direct send unavailable—use your email app or");
       } finally {
+        window.clearTimeout(timeoutId);
         if (submitBtn) submitBtn.disabled = false;
         if (submitSpan) submitSpan.textContent = "Send Request";
       }
