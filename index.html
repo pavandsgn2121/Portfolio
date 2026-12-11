@@ -10,7 +10,9 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Red+Rose:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="preload" href="assets/fonts/mobes.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="assets/hero-mascot.webp" as="image" />
+  <link rel="stylesheet" href="styles.css?v=3" />
   <script>
     (function () {
       try {
@@ -118,10 +120,9 @@
 
         <div class="hero-mascot-wrap">
           <img
-            src="assets/hero-mascot.png"
+            src="assets/hero-mascot.webp"
             alt="Fuzzy white and sage-green 3D mascot character"
-            class="hero-mascot"
-          />
+            class="hero-mascot" width="662" height="866" fetchpriority="high" decoding="async" />
         </div>
       </div>
     </section>
@@ -134,67 +135,67 @@
           <div class="clients-track">
             <div class="clients-group" role="list">
               <div class="client-box client-box-light client-box-tight" role="listitem">
-                <img src="assets/client-axiora.png" alt="Axiora Global" />
+                <img src="assets/client-axiora.png" alt="Axiora Global" loading="lazy" decoding="async" />
               </div>
               <div class="client-box client-box-dark" role="listitem">
-                <img src="assets/client-skewb.png" alt="Skewb" />
+                <img src="assets/client-skewb.png" alt="Skewb" loading="lazy" decoding="async" />
               </div>
               <div class="client-box client-box-light" role="listitem">
-                <img src="assets/client-iglobus.png" alt="iGLOBUS" />
+                <img src="assets/client-iglobus.png" alt="iGLOBUS" loading="lazy" decoding="async" />
               </div>
               <div class="client-box client-box-light" role="listitem">
-                <img src="assets/client-enut.png" alt="ENut Technologies" />
+                <img src="assets/client-enut.png" alt="ENut Technologies" loading="lazy" decoding="async" />
               </div>
               <div class="client-box client-box-dark client-box-tight" role="listitem">
-                <img src="assets/client-karnik.png" alt="Karrnik" />
+                <img src="assets/client-karnik.png" alt="Karrnik" loading="lazy" decoding="async" />
               </div>
               <div class="client-box client-box-light client-box-tight" aria-hidden="true">
-                <img src="assets/client-axiora.png" alt="" />
+                <img src="assets/client-axiora.png" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="client-box client-box-dark" aria-hidden="true">
-                <img src="assets/client-skewb.png" alt="" />
+                <img src="assets/client-skewb.png" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="client-box client-box-light" aria-hidden="true">
-                <img src="assets/client-iglobus.png" alt="" />
+                <img src="assets/client-iglobus.png" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="client-box client-box-light" aria-hidden="true">
-                <img src="assets/client-enut.png" alt="" />
+                <img src="assets/client-enut.png" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="client-box client-box-dark client-box-tight" aria-hidden="true">
-                <img src="assets/client-karnik.png" alt="" />
+                <img src="assets/client-karnik.png" alt="" loading="lazy" decoding="async" />
               </div>
             </div>
 
             <div class="clients-group" aria-hidden="true">
               <div class="client-box client-box-light client-box-tight">
-                <img src="assets/client-axiora.png" alt="" />
+                <img src="assets/client-axiora.png" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="client-box client-box-dark">
-                <img src="assets/client-skewb.png" alt="" />
+                <img src="assets/client-skewb.png" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="client-box client-box-light">
-                <img src="assets/client-iglobus.png" alt="" />
+                <img src="assets/client-iglobus.png" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="client-box client-box-light">
-                <img src="assets/client-enut.png" alt="" />
+                <img src="assets/client-enut.png" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="client-box client-box-dark client-box-tight">
-                <img src="assets/client-karnik.png" alt="" />
+                <img src="assets/client-karnik.png" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="client-box client-box-light client-box-tight">
-                <img src="assets/client-axiora.png" alt="" />
+                <img src="assets/client-axiora.png" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="client-box client-box-dark">
-                <img src="assets/client-skewb.png" alt="" />
+                <img src="assets/client-skewb.png" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="client-box client-box-light">
-                <img src="assets/client-iglobus.png" alt="" />
+                <img src="assets/client-iglobus.png" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="client-box client-box-light">
-                <img src="assets/client-enut.png" alt="" />
+                <img src="assets/client-enut.png" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="client-box client-box-dark client-box-tight">
-                <img src="assets/client-karnik.png" alt="" />
+                <img src="assets/client-karnik.png" alt="" loading="lazy" decoding="async" />
               </div>
             </div>
           </div>
@@ -212,9 +213,8 @@
             <a href="axiora-pulse.html" class="project-card-link">
               <div class="project-thumb">
                 <img
-                  src="assets/project-axiora.jpg"
-                  alt="Axiora Pulse desktop dashboard interface on blue studio background"
-                />
+                  src="assets/project-axiora.webp"
+                  alt="Axiora Pulse desktop dashboard interface on blue studio background" loading="lazy" decoding="async" />
               </div>
               <h3 class="project-title">Axiora Pulse</h3>
               <p class="project-desc">
@@ -227,9 +227,8 @@
             <a href="karnik-app.html" class="project-card-link">
               <div class="project-thumb">
                 <img
-                  src="assets/project-karnik-app.jpg"
-                  alt="Karnik mobile app interface shown on smartphone in dark studio lighting"
-                />
+                  src="assets/project-karnik-app.webp"
+                  alt="Karnik mobile app interface shown on smartphone in dark studio lighting" loading="lazy" decoding="async" />
               </div>
               <h3 class="project-title">Karnik - Mobile App</h3>
               <p class="project-desc">
@@ -242,9 +241,8 @@
             <a href="karnik-website.html" class="project-card-link">
               <div class="project-thumb">
                 <img
-                  src="assets/project-karnik-web.jpg"
-                  alt="Karnik website interface displayed on laptop resting on concrete block"
-                />
+                  src="assets/project-karnik-web.webp"
+                  alt="Karnik website interface displayed on laptop resting on concrete block" loading="lazy" decoding="async" />
               </div>
               <h3 class="project-title">Karnik - Website</h3>
               <p class="project-desc">
@@ -404,7 +402,7 @@
           </div>
 
           <div class="feedback-media">
-            <img src="assets/client-axiora.png" alt="Axiora Global Solutions logo" />
+            <img src="assets/client-axiora.png" alt="Axiora Global Solutions logo" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
@@ -414,11 +412,10 @@
   <!-- Closing CTA Banner -->
   <section class="closing-cta" aria-label="Closing call to action">
     <img
-      src="assets/footer-landscape.jpg"
+      src="assets/footer-landscape.webp"
       alt=""
       class="closing-bg"
-      aria-hidden="true"
-    />
+      aria-hidden="true" loading="lazy" decoding="async" />
     <div class="closing-content">
       <h2 class="closing-title">
         Let's make every customer experience<br />
@@ -464,10 +461,9 @@
         <div class="footer-brand-left">
           <div class="footer-mascot-wrap">
           <img
-            src="assets/footer-mascot.png"
+            src="assets/footer-mascot.webp"
             alt="Green portfolio mascot"
-            class="footer-mascot-img"
-          />
+            class="footer-mascot-img" width="404" height="452" loading="lazy" decoding="async" />
           <svg
             class="footer-eyes-overlay"
             id="footerMascotSvg"
@@ -520,7 +516,7 @@
             aria-label="WhatsApp"
             title="WhatsApp (+91 8919858386)"
           >
-            <img src="assets/icon-whatsapp.png" width="48" height="48" alt="WhatsApp" />
+            <img src="assets/icon-whatsapp.png" width="48" height="48" alt="WhatsApp" loading="lazy" decoding="async" />
           </a>
           <a
             href="mailto:pavan.dsgn@gmail.com"
@@ -528,7 +524,7 @@
             aria-label="Gmail"
             title="Gmail (pavan.dsgn@gmail.com)"
           >
-            <img src="assets/icon-gmail.png" width="48" height="48" alt="Gmail" />
+            <img src="assets/icon-gmail.png" width="48" height="48" alt="Gmail" loading="lazy" decoding="async" />
           </a>
           <a
             href="https://www.linkedin.com/in/pavan-kumar-760a46394/"
@@ -538,7 +534,7 @@
             aria-label="LinkedIn"
             title="LinkedIn"
           >
-            <img src="assets/icon-linkedin.png" width="48" height="48" alt="LinkedIn" />
+            <img src="assets/icon-linkedin.png" width="48" height="48" alt="LinkedIn" loading="lazy" decoding="async" />
           </a>
         </div>
       </div>
@@ -582,6 +578,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3" defer></script>
 </body>
 </html>

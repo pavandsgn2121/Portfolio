@@ -1242,18 +1242,22 @@ main {
 }
 
 @media (max-width: 768px) {
+  .container {
+    padding-inline: 24px;
+  }
+
   .site-header {
     justify-content: flex-start;
-    padding-inline: 48px;
+    padding-inline: 24px;
   }
 
   .nav-pill {
-    width: min(380px, calc(100vw - 144px));
+    width: min(380px, calc(100vw - 112px));
   }
 
   .theme-toggle {
     top: 28px;
-    right: 20px;
+    right: 24px;
   }
 
   .hero {
@@ -1288,6 +1292,10 @@ main {
     padding-top: 0;
   }
 
+  .closing-content {
+    padding-inline: 24px;
+  }
+
   .capabilities-ribbon {
     top: -32px;
     height: 520px;
@@ -1299,7 +1307,7 @@ main {
   }
 
   .footer-inner {
-    padding: 40px 48px 28px;
+    padding: 40px 24px 28px;
     gap: 28px;
   }
 
@@ -1574,10 +1582,11 @@ main {
 /* Tools Section */
 .tools-grid {
   margin-top: 32px;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(13, 64px);
+  justify-content: space-between;
   align-items: center;
-  gap: 24px;
+  gap: 16px;
 }
 
 .tool-tile {
@@ -1640,6 +1649,12 @@ main {
   .timeline-grid {
     grid-template-columns: 1fr;
   }
+
+  .tools-grid {
+    grid-template-columns: repeat(auto-fill, 64px);
+    justify-content: center;
+    gap: 20px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -1658,13 +1673,30 @@ main {
     font-size: 16px;
   }
 
+  .timeline-card {
+    align-items: center;
+    text-align: center;
+  }
+
   .timeline-head {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .timeline-logo {
+    margin-inline: auto;
+  }
+
+  .timeline-meta,
+  .timeline-desc {
+    text-align: center;
   }
 
   .tools-grid {
+    grid-template-columns: repeat(auto-fill, 64px);
+    justify-content: center;
     gap: 16px;
   }
 }

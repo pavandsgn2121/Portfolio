@@ -10,7 +10,9 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Red+Rose:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="preload" href="assets/fonts/mobes.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="assets/pavan-portrait.webp" as="image" />
+  <link rel="stylesheet" href="styles.css?v=3" />
   <script>
     (function () {
       try {
@@ -108,7 +110,7 @@
           <div
             class="ripple-distortion about-portrait"
             data-ripple-distortion
-            data-src="assets/pavan-portrait.png"
+            data-src="assets/pavan-portrait.webp"
             data-brush-size="150"
             data-strength="0.22"
             data-swirl="1"
@@ -119,10 +121,9 @@
             data-quality="medium"
           >
             <img
-              src="assets/pavan-portrait.png"
+              src="assets/pavan-portrait.webp"
               alt="Pavan Kumar portrait"
-              class="about-portrait-img"
-            />
+              class="about-portrait-img" width="936" height="940" fetchpriority="high" decoding="async" />
           </div>
           <button
             type="button"
@@ -172,7 +173,7 @@
           <article class="timeline-card">
             <div class="timeline-head">
               <div class="timeline-logo logo-skewb">
-                <img src="assets/logo-skewb.png" alt="Skewb Analytics logo" />
+                <img src="assets/logo-skewb.png" alt="Skewb Analytics logo" loading="lazy" decoding="async" />
               </div>
               <div class="timeline-meta">
                 <h3 class="timeline-title">Skewb Analytics</h3>
@@ -188,7 +189,7 @@
           <article class="timeline-card">
             <div class="timeline-head">
               <div class="timeline-logo logo-globus">
-                <img src="assets/logo-iglobus.png" alt="iGLOBUS Corporate Consulting logo" />
+                <img src="assets/logo-iglobus.png" alt="iGLOBUS Corporate Consulting logo" loading="lazy" decoding="async" />
               </div>
               <div class="timeline-meta">
                 <h3 class="timeline-title">iGLOBUS Corporate Consulting</h3>
@@ -213,7 +214,7 @@
           <article class="timeline-card timeline-card-compact">
             <div class="timeline-head">
               <div class="timeline-logo logo-academic">
-                <img src="assets/logo-ssc.png" alt="Government of Andhra Pradesh SSC logo" />
+                <img src="assets/logo-ssc.png" alt="Government of Andhra Pradesh SSC logo" loading="lazy" decoding="async" />
               </div>
               <div class="timeline-meta">
                 <h3 class="timeline-title">Vignan Durga High School</h3>
@@ -226,7 +227,7 @@
           <article class="timeline-card timeline-card-compact">
             <div class="timeline-head">
               <div class="timeline-logo logo-academic">
-                <img src="assets/logo-bieap.png" alt="Board of Intermediate Education Andhra Pradesh logo" />
+                <img src="assets/logo-bieap.png" alt="Board of Intermediate Education Andhra Pradesh logo" loading="lazy" decoding="async" />
               </div>
               <div class="timeline-meta">
                 <h3 class="timeline-title">SSS Junior College</h3>
@@ -239,7 +240,7 @@
           <article class="timeline-card timeline-card-compact">
             <div class="timeline-head">
               <div class="timeline-logo logo-academic">
-                <img src="assets/logo-vlits.png" alt="Vignan's Lara Institute of Technology and Science logo" />
+                <img src="assets/logo-vlits.png" alt="Vignan's Lara Institute of Technology and Science logo" loading="lazy" decoding="async" />
               </div>
               <div class="timeline-meta">
                 <h3 class="timeline-title">VLITS</h3>
@@ -261,9 +262,8 @@
           <article class="project-card">
             <div class="project-thumb">
               <img
-                src="assets/project-axiora.jpg"
-                alt="Axiora Pulse desktop dashboard interface on blue studio background"
-              />
+                src="assets/project-axiora.webp"
+                alt="Axiora Pulse desktop dashboard interface on blue studio background" loading="lazy" decoding="async" />
             </div>
             <h3 class="project-title">Axiora Pulse</h3>
             <p class="project-desc">
@@ -275,9 +275,8 @@
             <a href="karnik-app.html" class="project-card-link">
               <div class="project-thumb">
                 <img
-                  src="assets/project-karnik-app.jpg"
-                  alt="Karnik mobile app interface shown on smartphone in dark studio lighting"
-                />
+                  src="assets/project-karnik-app.webp"
+                  alt="Karnik mobile app interface shown on smartphone in dark studio lighting" loading="lazy" decoding="async" />
               </div>
               <h3 class="project-title">Karnik - Mobile App</h3>
               <p class="project-desc">
@@ -290,9 +289,8 @@
             <a href="karnik-website.html" class="project-card-link">
               <div class="project-thumb">
                 <img
-                  src="assets/project-karnik-web.jpg"
-                  alt="Karnik website interface displayed on laptop resting on concrete block"
-                />
+                  src="assets/project-karnik-web.webp"
+                  alt="Karnik website interface displayed on laptop resting on concrete block" loading="lazy" decoding="async" />
               </div>
               <h3 class="project-title">Karnik - Website</h3>
               <p class="project-desc">
@@ -500,11 +498,10 @@
   <!-- Closing CTA Banner -->
   <section class="closing-cta" aria-label="Closing call to action">
     <img
-      src="assets/footer-landscape.jpg"
+      src="assets/footer-landscape.webp"
       alt=""
       class="closing-bg"
-      aria-hidden="true"
-    />
+      aria-hidden="true" loading="lazy" decoding="async" />
     <div class="closing-content">
       <h2 class="closing-title">
         Let's make every customer experience<br />
@@ -550,10 +547,9 @@
         <div class="footer-brand-left">
           <div class="footer-mascot-wrap">
           <img
-            src="assets/footer-mascot.png"
+            src="assets/footer-mascot.webp"
             alt="Green portfolio mascot"
-            class="footer-mascot-img"
-          />
+            class="footer-mascot-img" width="404" height="452" loading="lazy" decoding="async" />
           <svg
             class="footer-eyes-overlay"
             id="footerMascotSvg"
@@ -606,7 +602,7 @@
             aria-label="WhatsApp"
             title="WhatsApp (+91 8919858386)"
           >
-            <img src="assets/icon-whatsapp.png" width="48" height="48" alt="WhatsApp" />
+            <img src="assets/icon-whatsapp.png" width="48" height="48" alt="WhatsApp" loading="lazy" decoding="async" />
           </a>
           <a
             href="mailto:pavan.dsgn@gmail.com"
@@ -614,7 +610,7 @@
             aria-label="Gmail"
             title="Gmail (pavan.dsgn@gmail.com)"
           >
-            <img src="assets/icon-gmail.png" width="48" height="48" alt="Gmail" />
+            <img src="assets/icon-gmail.png" width="48" height="48" alt="Gmail" loading="lazy" decoding="async" />
           </a>
           <a
             href="https://www.linkedin.com/in/pavan-kumar-760a46394/"
@@ -624,7 +620,7 @@
             aria-label="LinkedIn"
             title="LinkedIn"
           >
-            <img src="assets/icon-linkedin.png" width="48" height="48" alt="LinkedIn" />
+            <img src="assets/icon-linkedin.png" width="48" height="48" alt="LinkedIn" loading="lazy" decoding="async" />
           </a>
         </div>
       </div>
@@ -702,7 +698,6 @@
     </div>
   </div>
 
-  <script src="assets/pavan-portrait-data.js"></script>
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3" defer></script>
 </body>
 </html>

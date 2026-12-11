@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", () => {
+const initPortfolio = () => {
   // Light / Dark theme toggle persistence
   const themeToggleBtn = document.getElementById("themeToggle");
   const applyTheme = (theme) => {
@@ -815,6 +815,7 @@ document.addEventListener("DOMContentLoaded", () => {
       wave.target = START_SCALE * Math.max(1, spread) * power;
       wave.size = Math.max(1, brushSize);
       wave.opacity = 1;
+      scheduleRender();
     };
 
     const img = new window.Image();
@@ -838,10 +839,27 @@ document.addEventListener("DOMContentLoaded", () => {
         imageReady = false;
       }
     };
-    img.src =
-      src === "assets/pavan-portrait.png" && window.__PORTRAIT_DATA_URI__
-        ? window.__PORTRAIT_DATA_URI__
-        : src;
+
+    const startImageLoad = () => {
+      img.src =
+        window.location.protocol === "file:" && window.__PORTRAIT_DATA_URI__
+          ? window.__PORTRAIT_DATA_URI__
+          : src;
+    };
+
+    if (
+      window.location.protocol === "file:" &&
+      src.includes("pavan-portrait") &&
+      !window.__PORTRAIT_DATA_URI__
+    ) {
+      const loader = document.createElement("script");
+      loader.src = "assets/pavan-portrait-data.js";
+      loader.onload = startImageLoad;
+      loader.onerror = startImageLoad;
+      document.head.appendChild(loader);
+    } else {
+      startImageLoad();
+    }
 
     const localPoint = (clientX, clientY) => {
       const rect = mount.getBoundingClientRect();
@@ -885,8 +903,10 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     let resizePending = false;
+    let rafId = null;
     const ro = new ResizeObserver(() => {
       resizePending = true;
+      scheduleRender();
     });
     ro.observe(mount);
 
@@ -894,8 +914,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const hlRGB = hexToRGB(highlightHex);
     let prevTime = 0;
 
-    const renderFrame = (now) => {
-      requestAnimationFrame(renderFrame);
+    function scheduleRender() {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(renderFrame);
+    }
+
+    function renderFrame(now) {
+      rafId = null;
       if (!imageReady) return;
       if (resizePending) {
         resizePending = false;
@@ -922,6 +947,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const scaleLoc = gl.getUniformLocation(waveProg, "uScale");
       const opacityLoc = gl.getUniformLocation(waveProg, "uOpacity");
 
+      let hasActiveWaves = false;
       for (let i = 0; i < MAX_WAVES; i += 1) {
         const wave = waves[i];
         if (wave.opacity <= 0) continue;
@@ -933,6 +959,7 @@ document.addEventListener("DOMContentLoaded", () => {
           continue;
         }
 
+        hasActiveWaves = true;
         const half = (wave.scale * wave.size) / 2;
         gl.uniform2f(offsetLoc, (wave.x / width) * 2 - 1, (wave.y / height) * 2 - 1);
         gl.uniform2f(scaleLoc, (half / width) * 2, (half / height) * 2);
@@ -970,8 +997,18 @@ document.addEventListener("DOMContentLoaded", () => {
       gl.uniform1f(gl.getUniformLocation(compProg, "uGrayscale"), grayscale ? 1 : 0);
 
       gl.drawArrays(gl.TRIANGLES, 0, 6);
-    };
 
-    requestAnimationFrame(renderFrame);
+      if (hasActiveWaves) {
+        scheduleRender();
+      } else {
+        prevTime = 0;
+      }
+    }
   });
-});
+};
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initPortfolio);
+} else {
+  initPortfolio();
+}

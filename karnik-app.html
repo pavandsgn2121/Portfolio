@@ -10,7 +10,8 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Red+Rose:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="preload" href="assets/fonts/mobes.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=3" />
   <script>
     (function () {
       try {
@@ -163,7 +164,7 @@
                 aria-selected="true"
                 data-bw-tab="0"
                 data-url="https://app.karnik.in/welcome"
-                data-img="assets/karnik-ui-1.png"
+                data-img="assets/karnik-ui-1.webp"
                 data-alt="Karnik mobile app Welcome screen"
               >
                 Welcome
@@ -175,7 +176,7 @@
                 aria-selected="false"
                 data-bw-tab="1"
                 data-url="https://app.karnik.in/home"
-                data-img="assets/karnik-ui-2.jpg"
+                data-img="assets/karnik-ui-2.webp"
                 data-alt="Karnik mobile app Customer Home screen"
               >
                 Home
@@ -187,7 +188,7 @@
                 aria-selected="false"
                 data-bw-tab="2"
                 data-url="https://app.karnik.in/my-car"
-                data-img="assets/karnik-ui-3.png"
+                data-img="assets/karnik-ui-3.webp"
                 data-alt="Karnik mobile app My Car BMW 3 Series screen"
               >
                 My Car
@@ -199,7 +200,7 @@
                 aria-selected="false"
                 data-bw-tab="3"
                 data-url="https://app.karnik.in/book"
-                data-img="assets/karnik-ui-4.png"
+                data-img="assets/karnik-ui-4.webp"
                 data-alt="Karnik mobile app Booking Form screen"
               >
                 Book Service
@@ -211,7 +212,7 @@
                 aria-selected="false"
                 data-bw-tab="4"
                 data-url="https://app.karnik.in/support"
-                data-img="assets/karnik-ui-5.png"
+                data-img="assets/karnik-ui-5.webp"
                 data-alt="Karnik mobile app Support Raise a Request screen"
               >
                 Support
@@ -223,7 +224,7 @@
                 aria-selected="false"
                 data-bw-tab="5"
                 data-url="https://app.karnik.in/add-vehicle"
-                data-img="assets/karnik-ui-6.png"
+                data-img="assets/karnik-ui-6.webp"
                 data-alt="Karnik mobile app Add Vehicle screen"
               >
                 Add Vehicle
@@ -235,7 +236,7 @@
                 aria-selected="false"
                 data-bw-tab="6"
                 data-url="https://app.karnik.in/receipt"
-                data-img="assets/karnik-ui-7.png"
+                data-img="assets/karnik-ui-7.webp"
                 data-alt="Karnik mobile app Payment Completed receipt screen"
               >
                 Receipt
@@ -247,7 +248,7 @@
                 aria-selected="false"
                 data-bw-tab="7"
                 data-url="https://app.karnik.in/schedule"
-                data-img="assets/karnik-ui-8.png"
+                data-img="assets/karnik-ui-8.webp"
                 data-alt="Karnik mobile app Employee Schedule and Bay view screen"
               >
                 Bay Schedule
@@ -256,11 +257,10 @@
 
             <div class="browser-viewport browser-viewport-mobile">
               <img
-                src="assets/karnik-ui-1.png"
+                src="assets/karnik-ui-1.webp"
                 alt="Karnik mobile app Welcome screen"
                 class="browser-screen-img"
-                data-bw-img
-              />
+                data-bw-img fetchpriority="high" decoding="async" />
             </div>
           </div>
         </div>
@@ -362,28 +362,28 @@
         <div class="final-ui-board final-ui-board-mobile">
           <div class="final-ui-grid-8">
             <button type="button" class="ui-screen-card ui-mobile-card" data-ui-index="0" aria-label="Inspect Karnik Welcome screen">
-              <img src="assets/karnik-ui-1.png" alt="Karnik mobile app Welcome screen" />
+              <img src="assets/karnik-ui-1.webp" alt="Karnik mobile app Welcome screen" loading="lazy" decoding="async" />
             </button>
             <button type="button" class="ui-screen-card ui-mobile-card" data-ui-index="1" aria-label="Inspect Karnik Customer Home screen">
-              <img src="assets/karnik-ui-2.jpg" alt="Karnik mobile app Customer Home screen" />
+              <img src="assets/karnik-ui-2.webp" alt="Karnik mobile app Customer Home screen" loading="lazy" decoding="async" />
             </button>
             <button type="button" class="ui-screen-card ui-mobile-card" data-ui-index="2" aria-label="Inspect Karnik My Car vehicle detail screen">
-              <img src="assets/karnik-ui-3.png" alt="Karnik mobile app My Car BMW 3 Series screen" />
+              <img src="assets/karnik-ui-3.webp" alt="Karnik mobile app My Car BMW 3 Series screen" loading="lazy" decoding="async" />
             </button>
             <button type="button" class="ui-screen-card ui-mobile-card" data-ui-index="3" aria-label="Inspect Karnik Booking Form screen">
-              <img src="assets/karnik-ui-4.png" alt="Karnik mobile app Booking Form screen" />
+              <img src="assets/karnik-ui-4.webp" alt="Karnik mobile app Booking Form screen" loading="lazy" decoding="async" />
             </button>
             <button type="button" class="ui-screen-card ui-mobile-card" data-ui-index="4" aria-label="Inspect Karnik Support Raise a Request screen">
-              <img src="assets/karnik-ui-5.png" alt="Karnik mobile app Support Raise a Request screen" />
+              <img src="assets/karnik-ui-5.webp" alt="Karnik mobile app Support Raise a Request screen" loading="lazy" decoding="async" />
             </button>
             <button type="button" class="ui-screen-card ui-mobile-card" data-ui-index="5" aria-label="Inspect Karnik Add Vehicle screen">
-              <img src="assets/karnik-ui-6.png" alt="Karnik mobile app Add Vehicle screen" />
+              <img src="assets/karnik-ui-6.webp" alt="Karnik mobile app Add Vehicle screen" loading="lazy" decoding="async" />
             </button>
             <button type="button" class="ui-screen-card ui-mobile-card" data-ui-index="6" aria-label="Inspect Karnik Payment Receipt screen">
-              <img src="assets/karnik-ui-7.png" alt="Karnik mobile app Payment Completed receipt screen" />
+              <img src="assets/karnik-ui-7.webp" alt="Karnik mobile app Payment Completed receipt screen" loading="lazy" decoding="async" />
             </button>
             <button type="button" class="ui-screen-card ui-mobile-card" data-ui-index="7" aria-label="Inspect Karnik Employee Schedule screen">
-              <img src="assets/karnik-ui-8.png" alt="Karnik mobile app Employee Schedule and Bay view screen" />
+              <img src="assets/karnik-ui-8.webp" alt="Karnik mobile app Employee Schedule and Bay view screen" loading="lazy" decoding="async" />
             </button>
           </div>
         </div>
@@ -414,11 +414,10 @@
   <!-- Closing CTA Banner -->
   <section class="closing-cta" aria-label="Closing call to action">
     <img
-      src="assets/footer-landscape.jpg"
+      src="assets/footer-landscape.webp"
       alt=""
       class="closing-bg"
-      aria-hidden="true"
-    />
+      aria-hidden="true" loading="lazy" decoding="async" />
     <div class="closing-content">
       <h2 class="closing-title">
         Let's make every customer experience<br />
@@ -464,10 +463,9 @@
         <div class="footer-brand-left">
           <div class="footer-mascot-wrap">
           <img
-            src="assets/footer-mascot.png"
+            src="assets/footer-mascot.webp"
             alt="Green portfolio mascot"
-            class="footer-mascot-img"
-          />
+            class="footer-mascot-img" width="404" height="452" loading="lazy" decoding="async" />
           <svg
             class="footer-eyes-overlay"
             id="footerMascotSvg"
@@ -520,7 +518,7 @@
             aria-label="WhatsApp"
             title="WhatsApp (+91 8919858386)"
           >
-            <img src="assets/icon-whatsapp.png" width="48" height="48" alt="WhatsApp" />
+            <img src="assets/icon-whatsapp.png" width="48" height="48" alt="WhatsApp" loading="lazy" decoding="async" />
           </a>
           <a
             href="mailto:pavan.dsgn@gmail.com"
@@ -528,7 +526,7 @@
             aria-label="Gmail"
             title="Gmail (pavan.dsgn@gmail.com)"
           >
-            <img src="assets/icon-gmail.png" width="48" height="48" alt="Gmail" />
+            <img src="assets/icon-gmail.png" width="48" height="48" alt="Gmail" loading="lazy" decoding="async" />
           </a>
           <a
             href="https://www.linkedin.com/in/pavan-kumar-760a46394/"
@@ -538,7 +536,7 @@
             aria-label="LinkedIn"
             title="LinkedIn"
           >
-            <img src="assets/icon-linkedin.png" width="48" height="48" alt="LinkedIn" />
+            <img src="assets/icon-linkedin.png" width="48" height="48" alt="LinkedIn" loading="lazy" decoding="async" />
           </a>
         </div>
       </div>
@@ -598,6 +596,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3" defer></script>
 </body>
 </html>
